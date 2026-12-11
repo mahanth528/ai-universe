@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI UNIVERSE PRO</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #050817;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: #0b1024;
+  border-bottom: 1px solid #26345d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #55caff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+nav a:hover { color: #58caff; }
+
+.hero {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+  background: radial-gradient(circle,#19245a,#090d20,#050817);
+}
+
+.hero h1 {
+  font-size: clamp(40px,8vw,85px);
+  background: linear-gradient(90deg,#36d5ff,#a65aff,#36d5ff);
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #b5c4e8;
+  margin: 25px 0;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.btn {
+  padding: 14px 27px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#168cff,#9145ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover { transform: scale(1.06); }
+
+.section { padding: 65px 7%; }
+
+.heading {
+  font-size: 30px;
+  margin-bottom: 28px;
+  color: #71d5ff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: linear-gradient(145deg,#151f40,#0c132b);
+  padding: 27px;
+  border-radius: 18px;
+  border: 1px solid #263d69;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #59cfff;
+  box-shadow: 0 0 25px #287dff44;
+}
+
+.emoji { font-size: 40px; }
+
+.card h3 {
+  margin: 18px 0 10px;
+  color: #6bcfff;
+}
+
+.card p {
+  color: #aab9d8;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.card button { margin-top: 17px; }
+
+.search {
+  width: 100%;
+  max-width: 550px;
+  padding: 15px;
+  border-radius: 30px;
+  background: #101a34;
+  border: 1px solid #34517e;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.chat {
+  max-width: 750px;
+  margin: auto;
+  background: #101a34;
+  padding: 25px;
+  border: 1px solid #344b78;
+  border-radius: 20px;
+}
+
+#messages {
+  height: 240px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.msg {
+  padding: 13px;
+  background: #1b2a4d;
+  margin: 10px 0;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+.input {
+  display: flex;
+  gap: 10px;
+}
+
+.input input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #080e20;
+  border: 1px solid #34517e;
+  border-radius: 10px;
+  color: white;
+}
+
+.space {
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(circle,#19265d,#080d20);
+}
+
+.space h2 {
+  font-size: 35px;
+  color: #8b8cff;
+}
+
+.planet {
+  font-size: 65px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+  margin: 20px;
+}
+
+@keyframes float {
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  background: #0b1024;
+  color: #8798bb;
+  line-height: 2;
+}
+
+@media(max-width:600px) {
+  header { flex-direction: column; gap: 15px; }
+  nav a { margin: 0 5px; font-size: 12px; }
+  .input { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ AI UNIVERSE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#assistant">AI Chat</a>
+    <a href="#space">Space</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>AI UNIVERSE</h1>
+  <p>
+    WELCOME TO THE FUTURE OF TECHNOLOGY.
+    Explore artificial intelligence, discover amazing
+    ideas and enter a world of imagination.
+  </p>
+  <button class="btn"
+    onclick="document.getElementById('tools').scrollIntoView()">
+    EXPLORE THE UNIVERSE 🚀
+  </button>
+</section>
+
+<section class="section" id="tools">
+  <h2 class="heading">⚡ POWERFUL AI TOOLS</h2>
+
+  <input class="search" id="search"
+    placeholder="🔍 Search AI tools..."
+    oninput="filterTools()">
+
+  <div class="cards">
+
+    <div class="card" data-name="writer">
+      <div class="emoji">✍️</div>
+      <h3>AI WRITER</h3>
+      <p>Explore stories and creative content.</p>
+      <button class="btn" onclick="useTool('Writing')">Explore</button>
+    </div>
+
+    <div class="card" data-name="coding">
+      <div class="emoji">💻</div>
+      <h3>AI CODING</h3>
+      <p>Learn programming and discover code ideas.</p>
+      <button class="btn" onclick="useTool('Coding')">Explore</button>
+    </div>
+
+    <div class="card" data-name="knowledge">
+      <div class="emoji">🧠</div>
+      <h3>AI BRAIN</h3>
+      <p>Discover science and interesting facts.</p>
+      <button class="btn" onclick="useTool('Knowledge')">Explore</button>
+    </div>
+
+    <div class="card" data-name="art">
+      <div class="emoji">🎨</div>
+      <h3>AI ART</h3>
+      <p>Imagine futuristic pictures and designs.</p>
+      <button class="btn" onclick="useTool('Art')">Explore</button>
+    </div>
+
+    <div class="card" data-name="music">
+      <div class="emoji">🎵</div>
+      <h3>AI MUSIC</h3>
+      <p>Explore musical ideas and sounds.</p>
+      <button class="btn" onclick="useTool('Music')">Explore</button>
+    </div>
+
+    <div class="card" data-name="games">
+      <div class="emoji">🎮</div>
+      <h3>AI GAMES</h3>
+      <p>Discover fun games and challenges.</p>
+      <button class="btn" onclick="useTool('Games')">Explore</button>
+    </div>
+
+    <div class="card" data-name="space">
+      <div class="emoji">🪐</div>
+      <h3>SPACE AI</h3>
+      <p>Explore planets, stars and galaxies.</p>
+      <button class="btn" onclick="useTool('Space')">Explore</button>
+    </div>
+
+    <div class="card" data-name="ideas">
+      <div class="emoji">💡</div>
+      <h3>IDEA MACHINE</h3>
+      <p>Find inspiration for your next project.</p>
+      <button class="btn" onclick="useTool('Ideas')">Explore</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="assistant">
+  <h2 class="heading">🤖 AI ASSISTANT</h2>
+
+  <div class="chat">
+    <div id="messages">
+      <div class="msg">
+        🤖 Hello! Welcome to AI Universe.
+        Ask me about space, AI, coding or science!
+      </div>
+    </div>
+
+    <div class="input">
+      <input id="question" placeholder="Ask me something..."
+        onkeydown="if(event.key==='Enter')askAI()">
+      <button class="btn" onclick="askAI()">SEND ↗</button>
+    </div>
+  </div>
+</section>
+
+<section class="space" id="space">
+  <h2>🌌 EXPLORE THE COSMOS</h2>
+  <p style="color:#aebce2;margin-top:15px">
+    A universe full of mysteries awaits you.
+  </p>
+  <div class="planet">🌍</div>
+  <div class="planet">🪐</div>
+  <div class="planet">🌕</div>
+  <h3>BEYOND THE STARS</h3>
+  <p style="margin:15px">Discover. Imagine. Explore.</p>
+</section>
+
+<section class="section">
+  <h2 class="heading">🌟 DID YOU KNOW?</h2>
+  <div class="card">
+    <h3>SPACE FACT</h3>
+    <p id="fact">Jupiter is the largest planet in our solar system!</p>
+    <button class="btn" onclick="newFact()">NEW FACT</button>
+  </div>
+</section>
+
+<footer>
+  <h2 style="color:#59caff">✦ AI UNIVERSE PRO</h2>
+  <p>Explore Beyond Imagination.</p>
+  <p>Made with HTML, CSS and JavaScript.</p>
+  <p>© 2026 AI UNIVERSE</p>
+</footer>
+
+<script>
+function filterTools() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".card[data-name]").forEach(card => {
+    card.style.display =
+      card.dataset.name.includes(query) ? "block" : "none";
+  });
+}
+
+function useTool(name) {
+  document.getElementById("assistant").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  document.getElementById("question").value =
+    "Tell me about " + name;
+}
+
+function askAI() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  const user = document.createElement("div");
+  user.className = "msg";
+  user.textContent = "👤 " + input.value;
+  messages.appendChild(user);
+
+  let answer =
+    "Interesting question! This is a demo assistant. A real AI service can be connected later.";
+
+  if (question.includes("hello") || question.includes("hi")) {
+    answer = "Hello! Welcome to AI Universe! 🚀";
+  } else if (question.includes("space")) {
+    answer = "Space contains billions of galaxies, stars and planets! 🌌";
+  } else if (question.includes("jupiter")) {
+    answer = "Jupiter is the biggest planet in our solar system! 🪐";
+  } else if (question.includes("earth")) {
+    answer = "Earth is our home planet. 🌍";
+  } else if (question.includes("ai")) {
+    answer = "AI means Artificial Intelligence. 🤖";
+  } else if (question.includes("coding")) {
+    answer = "HTML builds websites, CSS styles them and JavaScript makes them interactive! 💻";
+  } else if (question.includes("mars")) {
+    answer = "Mars is known as the Red Planet! 🔴";
+  } else if (question.includes("thank")) {
+    answer = "You're welcome! Keep exploring! ✨";
+  }
+
+  const bot = document.createElement("div");
+  bot.className = "msg";
+  bot.textContent = "🤖 " + answer;
+  messages.appendChild(bot);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+const facts = [
+  "Jupiter is the largest planet in our solar system!",
+  "Saturn has beautiful rings.",
+  "The Sun is a star.",
+  "Mars is called the Red Planet.",
+  "Neptune is very far from the Sun.",
+  "The Moon is Earth's natural satellite.",
+  "There are eight planets in our solar system."
+];
+
+let factIndex = 0;
+
+function newFact() {
+  factIndex = (factIndex + 1) % facts.length;
+  document.getElementById("fact").textContent = facts[factIndex];
+}
+</script>
+
+</body>
+</html>
+
+
+
+Save and run
